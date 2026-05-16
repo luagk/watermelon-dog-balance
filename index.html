@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Watermelon Dog — O Equilíbrio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="gameWrapper">
+
+  <!-- Canvas principal -->
+  <canvas id="gameCanvas" width="480" height="640"></canvas>
+
+  <!-- HUD (timer + título atual) -->
+  <div id="hud">
+    <div class="timer-box" id="timerDisplay">0.0s</div>
+    <div id="currentTitle">🍉 Novato na Melancia</div>
+  </div>
+
+  <!-- Popup de novo título conquistado -->
+  <div id="titlePopup">
+    <span class="popup-label">✨ Novo Título!</span>
+    <span id="titlePopupText"></span>
+  </div>
+
+  <!-- Tela de Menu -->
+  <div id="menuScreen">
+    <div class="game-title">🍉 Watermelon<br>Dog <span>Balance</span></div>
+    <div class="subtitle">
+      Mantenha o cachorro equilibrado<br>na prancha sobre o barril!
+    </div>
+
+    <!-- Prévia dos títulos (gerada pelo JS a partir do config) -->
+    <div class="titles-preview" id="titlesPreview">
+      <div class="titles-preview-title">🏅 Títulos para conquistar</div>
+    </div>
+
+    <button class="btn" id="startBtn">▶ Jogar!</button>
+    <div class="controls-hint">
+      <span class="key">←</span><span>/</span><span class="key">→</span>
+      <span>ou</span>
+      <span class="key">A</span><span>/</span><span class="key">D</span>
+      <span>· toque esq/dir no mobile</span>
+    </div>
+  </div>
+
+  <!-- Tela de Game Over -->
+  <div id="gameOverScreen">
+    <div class="go-title">💦 Você Caiu!</div>
+    <div class="go-sub">Tempo de sobrevivência</div>
+    <div class="score-display" id="finalScore">0.0s</div>
+    <div class="score-label">segundos</div>
+    <div class="best-score"  id="bestScore">🏆 Recorde: 0.0s</div>
+    <div id="finalTitle">🍉 Novato na Melancia</div>
+    <button class="btn" id="retryBtn">🔄 Tentar de Novo</button>
+  </div>
+
+  <!-- Zonas de toque mobile (invisíveis) -->
+  <div id="touchLeft"></div>
+  <div id="touchRight"></div>
+
+</div>
+
+<!-- Scripts — ordem importa! -->
+<script src="js/config.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/titles.js"></script>
+<script src="js/game.js"></script>
+
+<!-- Preenche a prévia de títulos no menu dinamicamente -->
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const preview = document.getElementById('titlesPreview');
+    CONFIG.titles.forEach(t => {
+      const div = document.createElement('div');
+      div.className = 'titles-preview-item';
+      div.innerHTML = `
+        <span style="color:${t.color}">${t.title}</span>
+        <span class="t-time">${t.minSeconds === 0 ? 'início' : t.minSeconds + 's+'}</span>
+      `;
+      preview.appendChild(div);
+    });
+  });
+</script>
+
+</body>
+</html>
